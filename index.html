@@ -1,1 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAULT // STEAM DROPS</title>
+<style>
+:root{--bg:#090a0d;--s1:#101217;--s2:#161920;--bd:#232732;--tx:#f1f5f9;--mt:#8b95a5;--ac:#38bdf8;--bl:#4b69ff;--pr:#d32ce6;--gd:#eab308;--gn:#22c55e;--rd:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,sans-serif;overflow-x:hidden}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tk-w{background:#060709;border-bottom:1px solid var(--bd);overflow:hidden;white-space:nowrap;padding:7px 0;font-size:12px}
+.tk{display:inline-block;animation:mq 28s linear infinite}.tk span{margin-right:42px;color:var(--mt)}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.c{max-width:1080px;margin:0 auto;padding:0 18px}
+.nav{border-bottom:1px solid var(--bd);padding:14px 0;background:rgba(9,10,13,.94);position:sticky;top:0;z-index:30}
+.nav-i{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dot{width:8px;height:8px;background:var(--gn);display:inline-block;margin-right:8px}
+.bdg{background:var(--s1);border:1px solid var(--bd);padding:3px 9px;font-size:11px;color:var(--mt);text-transform:uppercase}
+.sec{padding:30px 0;border-bottom:1px solid var(--bd)}
+.h-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,32px);font-weight:800;letter-spacing:-.02em}
+.pbox{background:var(--s1);border:1px solid var(--bd);padding:8px 14px;text-align:right}
+.note{background:var(--s1);border:1px solid var(--bd);border-left:3px solid var(--gd);padding:10px 14px;font-size:12px;color:#cbd5e1;margin-bottom:20px}
+.term{background:var(--s1);border:1px solid var(--bd);padding:18px}
+.vp{position:relative;height:146px;background:#07080a;border:1px solid var(--bd);overflow:hidden;margin-bottom:16px}
+.cl{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gd);z-index:10;box-shadow:0 0 10px rgba(234,179,8,.8)}
+.trk{display:flex;height:100%;align-items:center;will-change:transform}
+.rc{flex:0 0 144px;height:114px;margin-right:10px;background:var(--s2);border:1px solid var(--bd);display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+.rc.blue{border-bottom:3px solid var(--bl)}.rc.purple{border-bottom:3px solid var(--pr)}.rc.gold{border-bottom:3px solid var(--gd);background:#19160c}
+.cg{display:grid;grid-template-columns:1fr 1.3fr;gap:14px}@media(max-width:740px){.cg{grid-template-columns:1fr}}
+.lbl{display:block;font-size:11px;color:var(--mt);text-transform:uppercase;margin-bottom:5px}
+input{width:100%;background:#07080a;border:1px solid var(--bd);color:var(--tx);padding:9px 11px;font-family:inherit;font-size:13px;outline:none}
+input:focus{border-color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;text-transform:uppercase;padding:10px 14px;border:1px solid var(--bd);background:var(--s2);color:var(--tx)}
+button:hover:not(:disabled){border-color:var(--tx);background:#1f2430}
+button:disabled{opacity:.45;cursor:not-allowed}
+.bp{background:var(--tx);color:#090a0d;border-color:var(--tx)}.bp:hover:not(:disabled){background:#cbd5e1}
+.blv{background:rgba(34,197,94,.14);border-color:var(--gn);color:var(--gn)}.blv:hover:not(:disabled){background:var(--gn);color:#050806}
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}@media(max-width:680px){.og{grid-template-columns:1fr}}
+.oc{background:#0c0d11;border:1px solid var(--bd);padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.oc.blue{border-left:3px solid var(--bl)}.oc.purple{border-left:3px solid var(--pr)}.oc.gold{border-left:3px solid var(--gd)}
+.res{display:none;margin-top:16px;background:#0c0e13;border:1px solid var(--bd);padding:16px}.res.show{display:block}
+.tkt{background:#07080a;border:1px dashed #3b4254;padding:10px;font-size:12px;color:#cbd5e1;margin:10px 0;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:740px){.grid{grid-template-columns:1fr}}
+.ic{background:var(--s1);border:1px solid var(--bd);padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.ic.w{border-top:2px solid var(--gd)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#94a3b8;padding-top:8px;border-top:1px solid var(--bd)}
+details{background:var(--s1);border:1px solid var(--bd);padding:12px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;font-size:13px;color:var(--mt)}
+.ft{padding:20px 0 36px;font-size:12px;color:var(--mt);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.mb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:99;align-items:center;justify-content:center;padding:16px}.mb.open{display:flex}
+.mbox{background:var(--s1);border:1px solid #3b4254;max-width:440px;width:100%;padding:20px}
+.shk{animation:shk .3s ease}@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+</style>
+</head>
+<body>
+<div class="tk-w m"><div class="tk">
+<span>[DROP] <b style="color:#fff">Alex</b> pulled <b style="color:var(--pr)">$500+ SPENT (60 GAMES)</b> • 3m ago</span>
+<span>[DROP] <b style="color:#fff">Jordan</b> hit <b style="color:var(--gd)">$1,000+ WHALE (98 GAMES)</b> • 11m ago</span>
+<span>[DROP] <b style="color:#fff">Sam</b> pulled <b style="color:var(--bl)">$100+ SPENT (77 GAMES)</b> • 19m ago</span>
+<span>[DROP] <b style="color:#fff">Devon</b> claimed <b style="color:#fff">CO-OP & HORROR PACK</b> • 27m ago</span>
+<span>[DROP] <b style="color:#fff">Alex</b> pulled <b style="color:var(--pr)">$500+ SPENT (60 GAMES)</b> • 3m ago</span>
+<span>[DROP] <b style="color:#fff">Jordan</b> hit <b style="color:var(--gd)">$1,000+ WHALE (98 GAMES)</b> • 11m ago</span>
+<span>[DROP] <b style="color:#fff">Sam</b> pulled <b style="color:var(--bl)">$100+ SPENT (77 GAMES)</b> • 19m ago</span>
+<span>[DROP] <b style="color:#fff">Devon</b> claimed <b style="color:#fff">CO-OP & HORROR PACK</b> • 27m ago</span>
+</div></div>
 
+<div class="nav"><div class="c nav-i">
+<div class="m" style="font-weight:800;letter-spacing:.06em"><span class="dot"></span>VAULT // STEAM DROPS</div>
+<div class="row m"><span class="bdg">7-Day Warranty</span><span class="bdg" style="color:var(--ac);border-color:rgba(56,189,248,.4)">Instant Delivery</span></div>
+</div></div>
+
+<div class="c">
+<div class="sec">
+<div class="h-top">
+<div><h1>$7 ZERO-LOSS MYSTERY CASE</h1><div style="color:var(--mt);margin-top:4px">Every spin guarantees $100+ in Steam game value. Zero shovelware.</div></div>
+<div class="pbox m"><div style="font-size:19px;font-weight:800">$7.00 / SPIN</div><div style="font-size:11px;color:var(--gn)">2 SPINS FOR $12.00</div></div>
+</div>
+<div class="note"><b style="color:var(--gd)">PLAYABILITY NOTICE:</b> Mystery case accounts are Full Access (Non-OGE) for <b>Single-Player & Non-VAC Co-op Play</b> (<i>Schedule I, R.E.P.O., Lethal Company, Phasmophobia, Battlefield 6, Dying Light, Skyrim</i>). VAC servers & Steam Market disabled unless noted.</div>
+
+<div class="term" id="tbox">
+<div class="vp"><div class="cl"></div><div class="trk" id="trk"></div></div>
+<div class="cg">
+<div>
+<span class="lbl m">Custom Lucky Seed (Type anything to scramble)</span>
+<input class="m" id="seed" value="lucky-777" style="margin-bottom:10px">
+<div class="row"><button class="bp" id="dbtn">Free Demo Spin</button><button class="blv" id="lbtn" disabled>Spin Live (Locked)</button></div>
+</div>
+<div>
+<span class="lbl m">Have a Spin Code? Unlock Live Roll</span>
+<div style="display:flex;gap:8px"><input class="m" id="cin" placeholder="ENTER CODE (E.G. SPIN-101)"><button id="ubtn">Unlock</button></div>
+<div class="m" id="msg" style="font-size:12px;margin-top:8px;color:var(--mt)">Demo Mode Active • Enter a paid code to unlock a claimable roll.</div>
+</div>
+</div>
+
+<div class="og m">
+<div class="oc blue"><div><div style="font-weight:700">$100+ SPENT ACC</div><div style="font-size:11px;color:var(--mt)">20–77 Games • 14x+ Value</div></div><div style="font-weight:800;color:var(--bl)">70%</div></div>
+<div class="oc purple"><div><div style="font-weight:700">$500+ SPENT ACC</div><div style="font-size:11px;color:var(--mt)">50–95 Games • 70x+ Value</div></div><div style="font-weight:800;color:var(--pr)">25%</div></div>
+<div class="oc gold"><div><div style="font-weight:700">$1,000+ WHALE</div><div style="font-size:11px;color:var(--mt)">95+ AAA • 140x+ Value</div></div><div style="font-weight:800;color:var(--gd)">5%</div></div>
+</div>
+
+<div class="res" id="res">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<b class="m" id="rtitle" style="font-size:15px">WON</b>
+<span class="bdg m" id="rmode">DEMO</span>
+</div>
+<div class="tkt m" id="tkt"></div>
+<button class="bp" id="cpbtn">Copy Claim Ticket</button>
+</div>
+</div>
+</div>
+<div class="sec">
+<div class="h-top"><div><h2 class="m" style="font-size:17px">DIRECT INVENTORY // GUARANTEED ACCOUNTS</h2></div><span class="bdg m">Exact Libraries • No RNG</span></div>
+<div class="grid">
+
+<div class="ic">
+<div>
+<div class="row" style="justify-content:space-between"><span class="bdg m" style="color:var(--gn);border-color:rgba(34,197,94,.4)">IN STOCK // #ACC-564</span><span class="bdg m">$564.02 SPEND</span></div>
+<div style="font-size:16px;font-weight:700;margin-top:8px">Viral Co-op & Horror Mega Pack (60 Games)</div>
+<div style="color:var(--mt);font-size:13px;margin-top:4px">Includes <b style="color:#fff">R.E.P.O., Schedule I, Lethal Company, Phasmophobia, The Outlast Trials, Dead by Daylight, Dying Light, The Forest</b> + 52 more.</div>
+</div>
+<div>
+<div class="meta m"><span>60 GAMES</span><span>PLAY-ONLY</span><span>7-DAY WARRANTY</span></div>
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><b class="m" style="font-size:19px">$18.00</b><button class="bp ord" data-id="ACC-564" data-n="Viral Co-op & Horror Pack (60 Games)" data-p="$18.00">Claim / Buy</button></div>
+</div>
+</div>
+
+<div class="ic">
+<div>
+<div class="row" style="justify-content:space-between"><span class="bdg m" style="color:var(--gn);border-color:rgba(34,197,94,.4)">IN STOCK // #ACC-161</span><span class="bdg m">$161.01 SPEND</span></div>
+<div style="font-size:16px;font-weight:700;margin-top:8px">Battlefield 6 + Action & Survival Pack (77 Games)</div>
+<div style="color:var(--mt);font-size:13px;margin-top:4px">Includes <b style="color:#fff">Battlefield 6, Dying Light, Dead by Daylight, Lethal Company, Skyrim, The Forest, Resident Evil 6, Mad Max</b> + 69 more.</div>
+</div>
+<div>
+<div class="meta m"><span>77 GAMES</span><span>PLAY-ONLY</span><span>7-DAY WARRANTY</span></div>
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><b class="m" style="font-size:19px">$15.00</b><button class="bp ord" data-id="ACC-161" data-n="Battlefield 6 + Action Pack (77 Games)" data-p="$15.00">Claim / Buy</button></div>
+</div>
+</div>
+
+<div class="ic">
+<div>
+<div class="row" style="justify-content:space-between"><span class="bdg m" style="color:var(--gn);border-color:rgba(34,197,94,.4)">IN STOCK // #ACC-237</span><span class="bdg m">CO-OP BUNDLE</span></div>
+<div style="font-size:16px;font-weight:700;margin-top:8px">BO3 Zombies Chronicles + Schedule I Pack (23 Games)</div>
+<div style="color:var(--mt);font-size:13px;margin-top:4px">Includes <b style="color:#fff">Black Ops III (Zombies Chronicles), Schedule I, Chained Together, ROUNDS, Escape the Backrooms, Content Warning, Wallpaper Engine</b>.</div>
+</div>
+<div>
+<div class="meta m"><span>23 GAMES</span><span>PLAY-ONLY</span><span>7-DAY WARRANTY</span></div>
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><b class="m" style="font-size:19px">$12.00</b><button class="bp ord" data-id="ACC-237" data-n="BO3 Zombies + Schedule I Pack (23 Games)" data-p="$12.00">Claim / Buy</button></div>
+</div>
+</div>
+
+<div class="ic">
+<div>
+<div class="row" style="justify-content:space-between"><span class="bdg m" style="color:var(--gn);border-color:rgba(34,197,94,.4)">IN STOCK // #ACC-300</span><span class="bdg m">$300+ SPEND</span></div>
+<div style="font-size:16px;font-weight:700;margin-top:8px">PEAK + TCG Card Shop Sim + Party Bundle (20+ Games)</div>
+<div style="color:var(--mt);font-size:13px;margin-top:4px">Includes <b style="color:#fff">PEAK, TCG Card Shop Simulator, Supermarket Together, Poppy Playtime, Tabletop Simulator, PICO PARK, Geometry Dash</b>.</div>
+</div>
+<div>
+<div class="meta m"><span>20+ GAMES</span><span>PLAY-ONLY</span><span>7-DAY WARRANTY</span></div>
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><b class="m" style="font-size:19px">$10.00</b><button class="bp ord" data-id="ACC-300" data-n="PEAK + TCG Card Shop Sim Bundle" data-p="$10.00">Claim / Buy</button></div>
+</div>
+</div>
+
+<div class="ic w">
+<div>
+<div class="row" style="justify-content:space-between"><span class="bdg m" style="color:var(--gd);border-color:rgba(234,179,8,.4)">FLAGSHIP WHALE // #WHALE-2010</span><span class="bdg m">$14,835 SPEND</span></div>
+<div style="font-size:16px;font-weight:700;margin-top:8px">2010 Collector Whale Vault (98 AAA • 1.41M Points)</div>
+<div style="color:var(--mt);font-size:13px;margin-top:4px">Includes <b style="color:#fff">Baldur's Gate 3, ELDEN RING, Cyberpunk 2077, Stellar Blade, TEKKEN 8, Street Fighter 6, Starfield, Hogwarts Legacy</b>.</div>
+</div>
+<div>
+<div class="meta m"><span>98 GAMES</span><span>CLEAN / NO CT</span><span>RESERVABLE</span></div>
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><b class="m" style="font-size:19px">$70.00</b><button class="bp ord" data-id="WHALE-2010" data-n="2010 Collector Whale Vault (98 Games)" data-p="$70.00">Reserve / DM</button></div>
+</div>
+</div>
+
+<div class="ic">
+<div>
+<div class="row" style="justify-content:space-between"><span class="bdg m" style="color:var(--ac);border-color:rgba(56,189,248,.4)">ON-DEMAND // 24H</span><span class="bdg m">CUSTOM REQUEST</span></div>
+<div style="font-size:16px;font-weight:700;margin-top:8px">Forza Horizon 6 / Baldur's Gate 3 / Elden Ring Request</div>
+<div style="color:var(--mt);font-size:13px;margin-top:4px">Want a specific new AAA game without paying $60–$70 retail? Request an inactive 30+ day account with your chosen game + bonus titles.</div>
+</div>
+<div>
+<div class="meta m"><span>CUSTOM TITLE</span><span>30+ DAY INACTIVE</span><span>7-DAY WARRANTY</span></div>
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><b class="m" style="font-size:19px">$22–$25</b><button class="bp ord" data-id="REQ-AAA" data-n="Custom AAA Title Request (FH6 / BG3 / Elden Ring)" data-p="$22-$25">Request Title</button></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="sec">
+<h2 class="m" style="font-size:17px;margin-bottom:14px">TERMS & FAQ</h2>
+<details><summary>What does "Play-Only" mean?</summary><p>All single-player campaigns and non-VAC co-op games (R.E.P.O., Schedule I, Lethal Company, Phasmophobia, Baldur's Gate 3, Cyberpunk 2077, Elden Ring) work 100% normally. VAC servers (like CS2 ranked) and Steam Market trading are disabled unless marked "Clean / No CT".</p></details>
+<details><summary>How does the 7-Day Replacement Warranty work?</summary><p>Every mystery spin and direct account includes a 7-day replacement warranty from delivery. If an account gets locked or recovered within 7 days (provided you didn't trigger a VAC/game ban), DM your Claim ID for a free replacement of equal or higher value.</p></details>
+<details><summary>How do I get a Spin Code?</summary><p>DM on Discord, Instagram, or iMessage ($7 for 1 spin, or $12 for 2 spins). Once payment is confirmed, you'll receive a single-use code (or an instant in-person unlock) to roll your own seed live.</p></details>
+</div>
+<div class="ft m">
+<div>VAULT // STEAM DROPS • ALL SALES COVERED BY 7-DAY WARRANTY</div>
+<button id="aopen" style="background:none;border:none;color:#475569;padding:0;text-decoration:underline">Staff Unlock</button>
+</div>
+</div>
+
+<div class="mb" id="omod"><div class="mbox">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><b class="m" id="mtitle">ORDER</b><button id="mcls" style="padding:3px 8px">X</button></div>
+<div style="font-size:13px;color:var(--mt)">Copy this order ticket and DM it on Discord / Instagram / iMessage to pay and get instant login details:</div>
+<div class="tkt m" id="mtkt"></div>
+<button class="bp" id="mcp" style="width:100%">Copy Order Ticket</button>
+</div></div>
+
+<div class="mb" id="amod"><div class="mbox">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><b class="m">STAFF QUICK-UNLOCK</b><button id="acls" style="padding:3px 8px">X</button></div>
+<input type="password" class="m" id="apin" placeholder="ENTER PIN (1234)" style="margin-bottom:10px">
+<button class="blv" id="asub" style="width:100%">Unlock 1 Live Spin</button>
+<div class="m" id="amsg" style="font-size:12px;color:var(--rd);margin-top:8px"></div>
+</div></div>
+
+<script>
+const CODES=new Set(['SPIN-101','SPIN-204','VIP-777','LUCKY-88','STEAM-99','CASE-77','DROP-55','WIN-404','GOLD-21','VAULT-10']),USED=new Set(),PIN='1234';
+let spins=0,usedCode='',busy=false,ac=null;
+const TIERS=[
+{id:'blue',l:'RARE // 70%',v:'$100+ SPENT',g:'20–77 Games • 14x+ Value',c:'#4b69ff'},
+{id:'purple',l:'EPIC // 25%',v:'$500+ SPENT',g:'50–95 Games • 70x+ Value',c:'#d32ce6'},
+{id:'gold',l:'LEGENDARY // 5%',v:'$1,000+ WHALE',g:'95+ AAA • 140x+ Value',c:'#eab308'}
+];
+const trk=document.getElementById('trk'),dbtn=document.getElementById('dbtn'),lbtn=document.getElementById('lbtn'),cin=document.getElementById('cin'),msg=document.getElementById('msg'),seed=document.getElementById('seed'),res=document.getElementById('res'),tbox=document.getElementById('tbox');
+
+function tick(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(700,ac.currentTime);o.frequency.exponentialRampToValueAtTime(220,ac.currentTime+.03);g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.03);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.035)}catch(e){}}
+
+function pick(s){let h=0,x=s+'-'+Date.now()+'-'+Math.random();for(let i=0;i<x.length;i++){h=((h<<5)-h)+x.charCodeAt(i);h|=0}const r=Math.abs(h%100);return r<70?TIERS[0]:(r<95?TIERS[1]:TIERS[2])}
+
+function build(w,wi,n=52){trk.innerHTML='';trk.style.transform='translateX(0px)';for(let i=0;i<n;i++){const t=i===wi?w:(Math.random()*100<70?TIERS[0]:(Math.random()*100<85?TIERS[1]:TIERS[2]));const d=document.createElement('div');d.className='rc '+t.id+' m';d.innerHTML='<div style="font-size:10px;color:#8b95a5">'+t.l+'</div><div style="font-size:15px;font-weight:800;color:'+t.c+'">'+t.v+'</div><div style="font-size:10px;color:#8b95a5">'+t.g.split('•')[0]+'</div>';trk.appendChild(d)}}
+build(TIERS[1],3);
+
+function ui(){if(spins>0){lbtn.disabled=false;lbtn.textContent='Spin Live ('+spins+' Left)';msg.style.color='#22c55e';msg.textContent='Unlocked! '+spins+' live claimable spin ready.'}else{lbtn.disabled=true;lbtn.textContent='Spin Live (Locked)';msg.style.color='#8b95a5';msg.textContent='Demo Mode Active • Enter a paid code to unlock a claimable roll.'}}
+
+function spin(live){if(busy||(live&&spins<=0))return;busy=true;dbtn.disabled=true;lbtn.disabled=true;res.classList.remove('show');if(live){spins--;ui()}const s=seed.value.trim()||'default',w=pick(s),wi=42;build(w,wi,52);const cw=154,vw=trk.parentElement.offsetWidth,jit=Math.floor(Math.random()*80)-40,tx=(wi*cw)+72-(vw/2)+jit,dur=4400,st=performance.now();let last=-1;function anim(now){const p=Math.min((now-st)/dur,1),e=1-Math.pow(1-p,4.2),cx=tx*e;trk.style.transform='translateX(-'+cx+'px)';const ci=Math.floor((cx+vw/2)/cw);if(ci!==last){last=ci;tick()}if(p<1)requestAnimationFrame(anim);else{busy=false;dbtn.disabled=false;ui();tbox.classList.remove('shk');void tbox.offsetWidth;tbox.classList.add('shk');const cid='#PULL-'+Math.floor(1000+Math.random()*9000);document.getElementById('rmode').textContent=live?'LIVE VERIFIED CLAIM':'DEMO ROLL (NOT CLAIMABLE)';document.getElementById('rmode').style.color=live?'#22c55e':'#eab308';document.getElementById('rtitle').textContent='WON: '+w.v+' ('+w.g+')';document.getElementById('rtitle').style.color=w.c;document.getElementById('tkt').textContent='=== VAULT // MYSTERY DROP TICKET ===\nSTATUS:   '+(live?'PAID VERIFIED SPIN':'DEMO ONLY')+'\nCLAIM ID: '+cid+'\nTIER:     '+w.v+' ('+w.l+')\nLIBRARY:  '+w.g+'\nSEED:     '+s+'\nCODE:     '+(live?usedCode:'N/A')+'\nWARRANTY: 7-Day Replacement (Play-Only)';res.classList.add('show')}}requestAnimationFrame(anim)}
+
+document.getElementById('ubtn').onclick=()=>{const c=cin.value.trim().toUpperCase();if(!c)return;if(USED.has(c)){msg.style.color='#ef4444';msg.textContent='Code '+c+' already used.';return}if(CODES.has(c)){USED.add(c);spins++;usedCode=c;cin.value='';ui()}else{msg.style.color='#ef4444';msg.textContent='Invalid code. DM to buy a spin ($7 or 2 for $12).'}};
+dbtn.onclick=()=>spin(false);lbtn.onclick=()=>spin(true);
+document.getElementById('cpbtn').onclick=e=>{navigator.clipboard.writeText(document.getElementById('tkt').textContent);e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy Claim Ticket',1500)};
+document.querySelectorAll('.ord').forEach(b=>b.onclick=()=>{document.getElementById('mtitle').textContent='ORDER // #'+b.dataset.id;document.getElementById('mtkt').textContent='=== VAULT // DIRECT ORDER ===\nITEM:     #'+b.dataset.id+'\nBUNDLE:   '+b.dataset.n+'\nPRICE:    '+b.dataset.p+'\nWARRANTY: 7-Day Replacement\nREADY TO PAY — SEND LOGIN WHEN READY';document.getElementById('omod').classList.add('open')});
+document.getElementById('mcls').onclick=()=>document.getElementById('omod').classList.remove('open');
+document.getElementById('mcp').onclick=e=>{navigator.clipboard.writeText(document.getElementById('mtkt').textContent);e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy Order Ticket',1500)};
+document.getElementById('aopen').onclick=()=>{document.getElementById('amsg').textContent='';document.getElementById('apin').value='';document.getElementById('amod').classList.add('open')};
+document.getElementById('acls').onclick=()=>document.getElementById('amod').classList.remove('open');
+document.getElementById('asub').onclick=()=>{if(document.getElementById('apin').value.trim()===PIN){spins++;usedCode='IRL-CASH';ui();document.getElementById('amod').classList.remove('open')}else document.getElementById('amsg').textContent='Wrong PIN.'};
+</script>
+</body>
+</html>
