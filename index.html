@@ -218,35 +218,155 @@ details p{margin-top:8px;font-size:13px;color:var(--mt)}
 </div></div>
 
 <script>
-const CODES=new Set(['SPIN-101','SPIN-204','VIP-777','LUCKY-88','STEAM-99','CASE-77','DROP-55','WIN-404','GOLD-21','VAULT-10']),USED=new Set(),PIN='1234';
-let spins=0,usedCode='',busy=false,ac=null;
-const TIERS=[
-{id:'blue',l:'RARE // 70%',v:'$100+ SPENT',g:'20–77 Games • 14x+ Value',c:'#4b69ff'},
-{id:'purple',l:'EPIC // 25%',v:'$500+ SPENT',g:'50–95 Games • 70x+ Value',c:'#d32ce6'},
-{id:'gold',l:'LEGENDARY // 5%',v:'$1,000+ WHALE',g:'95+ AAA • 140x+ Value',c:'#eab308'}
+const DB_URL = "PASTE_YOUR_GOOGLE_WEB_APP_URL_HERE";
+const CODES = new Set(['SPIN-101','SPIN-204','VIP-777','LUCKY-88','STEAM-99','CASE-77','DROP-55','WIN-404','GOLD-21','VAULT-10']);
+const USED = new Set();
+const PIN = '1234';
+
+let spins = 0, usedCode = '', busy = false, ac = null;
+const TIERS = [
+  {id:'blue', l:'RARE // 70%', v:'$100+ SPENT', g:'20–77 Games • 14x+ Value', c:'#4b69ff'},
+  {id:'purple', l:'EPIC // 25%', v:'$500+ SPENT', g:'50–95 Games • 70x+ Value', c:'#d32ce6'},
+  {id:'gold', l:'LEGENDARY // 5%', v:'$1,000+ WHALE', g:'95+ AAA • 140x+ Value', c:'#eab308'}
 ];
-const trk=document.getElementById('trk'),dbtn=document.getElementById('dbtn'),lbtn=document.getElementById('lbtn'),cin=document.getElementById('cin'),msg=document.getElementById('msg'),seed=document.getElementById('seed'),res=document.getElementById('res'),tbox=document.getElementById('tbox');
 
-function tick(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(700,ac.currentTime);o.frequency.exponentialRampToValueAtTime(220,ac.currentTime+.03);g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.03);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.035)}catch(e){}}
+const trk = document.getElementById('trk'), dbtn = document.getElementById('dbtn'), lbtn = document.getElementById('lbtn'),
+      cin = document.getElementById('cin'), msg = document.getElementById('msg'), seed = document.getElementById('seed'),
+      res = document.getElementById('res'), tbox = document.getElementById('tbox');
 
-function pick(s){let h=0,x=s+'-'+Date.now()+'-'+Math.random();for(let i=0;i<x.length;i++){h=((h<<5)-h)+x.charCodeAt(i);h|=0}const r=Math.abs(h%100);return r<70?TIERS[0]:(r<95?TIERS[1]:TIERS[2])}
+function tick() {
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(700, ac.currentTime);
+    o.frequency.exponentialRampToValueAtTime(220, ac.currentTime + .03);
+    g.gain.setValueAtTime(.07, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .03);
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .035);
+  } catch (e) {}
+}
 
-function build(w,wi,n=52){trk.innerHTML='';trk.style.transform='translateX(0px)';for(let i=0;i<n;i++){const t=i===wi?w:(Math.random()*100<70?TIERS[0]:(Math.random()*100<85?TIERS[1]:TIERS[2]));const d=document.createElement('div');d.className='rc '+t.id+' m';d.innerHTML='<div style="font-size:10px;color:#8b95a5">'+t.l+'</div><div style="font-size:15px;font-weight:800;color:'+t.c+'">'+t.v+'</div><div style="font-size:10px;color:#8b95a5">'+t.g.split('•')[0]+'</div>';trk.appendChild(d)}}
-build(TIERS[1],3);
+function pick(s) {
+  let h = 0, x = s + '-' + Date.now() + '-' + Math.random();
+  for (let i = 0; i < x.length; i++) { h = ((h << 5) - h) + x.charCodeAt(i); h |= 0; }
+  const r = Math.abs(h % 100);
+  return r < 70 ? TIERS[0] : (r < 95 ? TIERS[1] : TIERS[2]);
+}
 
-function ui(){if(spins>0){lbtn.disabled=false;lbtn.textContent='Spin Live ('+spins+' Left)';msg.style.color='#22c55e';msg.textContent='Unlocked! '+spins+' live claimable spin ready.'}else{lbtn.disabled=true;lbtn.textContent='Spin Live (Locked)';msg.style.color='#8b95a5';msg.textContent='Demo Mode Active • Enter a paid code to unlock a claimable roll.'}}
+function build(w, wi, n = 52) {
+  trk.innerHTML = ''; trk.style.transform = 'translateX(0px)';
+  for (let i = 0; i < n; i++) {
+    const t = i === wi ? w : (Math.random() * 100 < 70 ? TIERS[0] : (Math.random() * 100 < 85 ? TIERS[1] : TIERS[2]));
+    const d = document.createElement('div');
+    d.className = 'rc ' + t.id + ' m';
+    d.innerHTML = '<div style="font-size:10px;color:#8b95a5">' + t.l + '</div><div style="font-size:15px;font-weight:800;color:' + t.c + '">' + t.v + '</div><div style="font-size:10px;color:#8b95a5">' + t.g.split('•')[0] + '</div>';
+    trk.appendChild(d);
+  }
+}
+build(TIERS[1], 3);
 
-function spin(live){if(busy||(live&&spins<=0))return;busy=true;dbtn.disabled=true;lbtn.disabled=true;res.classList.remove('show');if(live){spins--;ui()}const s=seed.value.trim()||'default',w=pick(s),wi=42;build(w,wi,52);const cw=154,vw=trk.parentElement.offsetWidth,jit=Math.floor(Math.random()*80)-40,tx=(wi*cw)+72-(vw/2)+jit,dur=4400,st=performance.now();let last=-1;function anim(now){const p=Math.min((now-st)/dur,1),e=1-Math.pow(1-p,4.2),cx=tx*e;trk.style.transform='translateX(-'+cx+'px)';const ci=Math.floor((cx+vw/2)/cw);if(ci!==last){last=ci;tick()}if(p<1)requestAnimationFrame(anim);else{busy=false;dbtn.disabled=false;ui();tbox.classList.remove('shk');void tbox.offsetWidth;tbox.classList.add('shk');const cid='#PULL-'+Math.floor(1000+Math.random()*9000);document.getElementById('rmode').textContent=live?'LIVE VERIFIED CLAIM':'DEMO ROLL (NOT CLAIMABLE)';document.getElementById('rmode').style.color=live?'#22c55e':'#eab308';document.getElementById('rtitle').textContent='WON: '+w.v+' ('+w.g+')';document.getElementById('rtitle').style.color=w.c;document.getElementById('tkt').textContent='=== VAULT // MYSTERY DROP TICKET ===\nSTATUS:   '+(live?'PAID VERIFIED SPIN':'DEMO ONLY')+'\nCLAIM ID: '+cid+'\nTIER:     '+w.v+' ('+w.l+')\nLIBRARY:  '+w.g+'\nSEED:     '+s+'\nCODE:     '+(live?usedCode:'N/A')+'\nWARRANTY: 7-Day Replacement (Play-Only)';res.classList.add('show')}}requestAnimationFrame(anim)}
+function ui() {
+  if (spins > 0) {
+    lbtn.disabled = false; lbtn.textContent = 'Spin Live (' + spins + ' Left)';
+    msg.style.color = '#22c55e'; msg.textContent = 'Unlocked! ' + spins + ' live claimable spin ready.';
+  } else {
+    lbtn.disabled = true; lbtn.textContent = 'Spin Live (Locked)';
+    msg.style.color = '#8b95a5'; msg.textContent = 'Demo Mode Active • Enter a paid code to unlock a claimable roll.';
+  }
+}
 
-document.getElementById('ubtn').onclick=()=>{const c=cin.value.trim().toUpperCase();if(!c)return;if(USED.has(c)){msg.style.color='#ef4444';msg.textContent='Code '+c+' already used.';return}if(CODES.has(c)){USED.add(c);spins++;usedCode=c;cin.value='';ui()}else{msg.style.color='#ef4444';msg.textContent='Invalid code. DM to buy a spin ($7 or 2 for $12).'}};
-dbtn.onclick=()=>spin(false);lbtn.onclick=()=>spin(true);
-document.getElementById('cpbtn').onclick=e=>{navigator.clipboard.writeText(document.getElementById('tkt').textContent);e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy Claim Ticket',1500)};
-document.querySelectorAll('.ord').forEach(b=>b.onclick=()=>{document.getElementById('mtitle').textContent='ORDER // #'+b.dataset.id;document.getElementById('mtkt').textContent='=== VAULT // DIRECT ORDER ===\nITEM:     #'+b.dataset.id+'\nBUNDLE:   '+b.dataset.n+'\nPRICE:    '+b.dataset.p+'\nWARRANTY: 7-Day Replacement\nREADY TO PAY — SEND LOGIN WHEN READY';document.getElementById('omod').classList.add('open')});
-document.getElementById('mcls').onclick=()=>document.getElementById('omod').classList.remove('open');
-document.getElementById('mcp').onclick=e=>{navigator.clipboard.writeText(document.getElementById('mtkt').textContent);e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy Order Ticket',1500)};
-document.getElementById('aopen').onclick=()=>{document.getElementById('amsg').textContent='';document.getElementById('apin').value='';document.getElementById('amod').classList.add('open')};
-document.getElementById('acls').onclick=()=>document.getElementById('amod').classList.remove('open');
-document.getElementById('asub').onclick=()=>{if(document.getElementById('apin').value.trim()===PIN){spins++;usedCode='IRL-CASH';ui();document.getElementById('amod').classList.remove('open')}else document.getElementById('amsg').textContent='Wrong PIN.'};
+function logToDB(cid, code, tier, s) {
+  if (!DB_URL.startsWith("http")) return;
+  const u = `${DB_URL}?action=log&claimId=${encodeURIComponent(cid)}&code=${encodeURIComponent(code)}&tier=${encodeURIComponent(tier)}&seed=${encodeURIComponent(s)}`;
+  fetch(u).catch(() => {});
+}
+
+function spin(live) {
+  if (busy || (live && spins <= 0)) return;
+  busy = true; dbtn.disabled = true; lbtn.disabled = true; res.classList.remove('show');
+  if (live) { spins--; ui(); }
+  const s = seed.value.trim() || 'default', w = pick(s), wi = 42;
+  build(w, wi, 52);
+  const cw = 154, vw = trk.parentElement.offsetWidth, jit = Math.floor(Math.random() * 80) - 40;
+  const tx = (wi * cw) + 72 - (vw / 2) + jit, dur = 4400, st = performance.now();
+  let last = -1;
+
+  function anim(now) {
+    const p = Math.min((now - st) / dur, 1), e = 1 - Math.pow(1 - p, 4.2), cx = tx * e;
+    trk.style.transform = 'translateX(-' + cx + 'px)';
+    const ci = Math.floor((cx + vw / 2) / cw);
+    if (ci !== last) { last = ci; tick(); }
+    if (p < 1) requestAnimationFrame(anim);
+    else {
+      busy = false; dbtn.disabled = false; ui();
+      tbox.classList.remove('shk'); void tbox.offsetWidth; tbox.classList.add('shk');
+      const cid = '#PULL-' + Math.floor(1000 + Math.random() * 9000);
+      if (live) logToDB(cid, usedCode, w.v, s);
+      document.getElementById('rmode').textContent = live ? 'LIVE VERIFIED CLAIM' : 'DEMO ROLL (NOT CLAIMABLE)';
+      document.getElementById('rmode').style.color = live ? '#22c55e' : '#eab308';
+      document.getElementById('rtitle').textContent = 'WON: ' + w.v + ' (' + w.g + ')';
+      document.getElementById('rtitle').style.color = w.c;
+      document.getElementById('tkt').textContent =
+        '=== VAULT // MYSTERY DROP TICKET ===\nSTATUS:   ' + (live ? 'PAID VERIFIED SPIN (LOGGED)' : 'DEMO ONLY') +
+        '\nCLAIM ID: ' + cid + '\nTIER:     ' + w.v + ' (' + w.l + ')\nLIBRARY:  ' + w.g +
+        '\nSEED:     ' + s + '\nCODE:     ' + (live ? usedCode : 'N/A') + '\nWARRANTY: 7-Day Replacement (Play-Only)';
+      res.classList.add('show');
+    }
+  }
+  requestAnimationFrame(anim);
+}
+
+document.getElementById('ubtn').onclick = () => {
+  const c = cin.value.trim().toUpperCase();
+  if (!c) return;
+  if (USED.has(c)) { msg.style.color = '#ef4444'; msg.textContent = 'Code ' + c + ' already used.'; return; }
+  if (CODES.has(c)) { USED.add(c); spins++; usedCode = c; cin.value = ''; ui(); }
+  else { msg.style.color = '#ef4444'; msg.textContent = 'Invalid code. DM to buy a spin ($7 or 2 for $12).'; }
+};
+
+dbtn.onclick = () => spin(false);
+lbtn.onclick = () => spin(true);
+document.getElementById('cpbtn').onclick = e => {
+  navigator.clipboard.writeText(document.getElementById('tkt').textContent);
+  e.target.textContent = 'Copied!'; setTimeout(() => e.target.textContent = 'Copy Claim Ticket', 1500);
+};
+
+document.querySelectorAll('.ord').forEach(b => b.onclick = () => {
+  document.getElementById('mtitle').textContent = 'ORDER // #' + b.dataset.id;
+  document.getElementById('mtkt').textContent = '=== VAULT // DIRECT ORDER ===\nITEM:     #' + b.dataset.id + '\nBUNDLE:   ' + b.dataset.n + '\nPRICE:    ' + b.dataset.p + '\nWARRANTY: 7-Day Replacement\nREADY TO PAY — SEND LOGIN WHEN READY';
+  document.getElementById('omod').classList.add('open');
+});
+document.getElementById('mcls').onclick = () => document.getElementById('omod').classList.remove('open');
+document.getElementById('mcp').onclick = e => {
+  navigator.clipboard.writeText(document.getElementById('mtkt').textContent);
+  e.target.textContent = 'Copied!'; setTimeout(() => e.target.textContent = 'Copy Order Ticket', 1500);
+};
+
+// STAFF PANEL WITH LIVE DATABASE LOG VIEWER
+document.getElementById('aopen').onclick = () => {
+  document.getElementById('amsg').textContent = '';
+  document.getElementById('apin').value = '';
+  document.getElementById('amod').classList.add('open');
+};
+document.getElementById('acls').onclick = () => document.getElementById('amod').classList.remove('open');
+document.getElementById('asub').onclick = async () => {
+  if (document.getElementById('apin').value.trim() !== PIN) {
+    document.getElementById('amsg').textContent = 'Wrong PIN.'; return;
+  }
+  spins++; usedCode = 'IRL-CASH'; ui();
+  const box = document.getElementById('amsg');
+  box.style.color = '#38bdf8';
+  box.textContent = 'Unlocked 1 spin! Loading DB logs...';
+  if (DB_URL.startsWith("http")) {
+    try {
+      const r = await fetch(DB_URL);
+      const rows = await r.json();
+      box.innerHTML = '<div style="margin-top:10px;max-height:180px;overflow-y:auto;border:1px solid #232732;padding:8px;color:#f1f5f9;font-size:11px">' +
+        (rows.length ? rows.map(x => `<div><b>${x[1]}</b> | ${x[2]} | <span style="color:#eab308">${x[3]}</span> | ${x[0]}</div>`).join('') : 'No live rolls logged yet.') +
+        '</div>';
+    } catch (e) { box.textContent = 'Unlocked 1 spin (Check Google Sheet for logs).'; }
+  }
+};
 </script>
 </body>
 </html>
