@@ -218,11 +218,7 @@ details p{margin-top:8px;font-size:13px;color:var(--mt)}
 </div></div>
 
 <script>
-const DB_URL = "https://script.google.com/macros/s/AKfycbzi8U_zhgDOtWp3VFDpAZcP1Ar4s7CG5zEZw36-uX4P9_koN3khJclP9CFRJoefzKrrYQ/exec";
-const CODES = new Set(['SPIN-101','SPIN-204','VIP-777','LUCKY-88','STEAM-99','CASE-77','DROP-55','WIN-404','GOLD-21','VAULT-10']);
-const USED = new Set();
-const PIN = '1234';
-
+const DB_URL = "PASTE_YOUR_GOOGLE_WEB_APP_URL_HERE";
 let spins = 0, usedCode = '', busy = false, ac = null;
 const TIERS = [
   {id:'blue', l:'RARE // 70%', v:'$100+ SPENT', g:'20–77 Games • 14x+ Value', c:'#4b69ff'},
@@ -275,12 +271,6 @@ function ui() {
   }
 }
 
-function logToDB(cid, code, tier, s) {
-  if (!DB_URL.startsWith("http")) return;
-  const u = `${DB_URL}?action=log&claimId=${encodeURIComponent(cid)}&code=${encodeURIComponent(code)}&tier=${encodeURIComponent(tier)}&seed=${encodeURIComponent(s)}`;
-  fetch(u).catch(() => {});
-}
-
 function spin(live) {
   if (busy || (live && spins <= 0)) return;
   busy = true; dbtn.disabled = true; lbtn.disabled = true; res.classList.remove('show');
@@ -301,7 +291,9 @@ function spin(live) {
       busy = false; dbtn.disabled = false; ui();
       tbox.classList.remove('shk'); void tbox.offsetWidth; tbox.classList.add('shk');
       const cid = '#PULL-' + Math.floor(1000 + Math.random() * 9000);
-      if (live) logToDB(cid, usedCode, w.v, s);
+      if (live) {
+        fetch(`${DB_URL}?action=log&claimId=${encodeURIComponent(cid)}&code=${encodeURIComponent(usedCode)}&tier=${encodeURIComponent(w.v)}&seed=${encodeURIComponent(s)}`).catch(() => {});
+      }
       document.getElementById('rmode').textContent = live ? 'LIVE VERIFIED CLAIM' : 'DEMO ROLL (NOT CLAIMABLE)';
       document.getElementById('rmode').style.color = live ? '#22c55e' : '#eab308';
       document.getElementById('rtitle').textContent = 'WON: ' + w.v + ' (' + w.g + ')';
@@ -316,12 +308,16 @@ function spin(live) {
   requestAnimationFrame(anim);
 }
 
-document.getElementById('ubtn').onclick = () => {
+document.getElementById('ubtn').onclick = async () => {
   const c = cin.value.trim().toUpperCase();
   if (!c) return;
-  if (USED.has(c)) { msg.style.color = '#ef4444'; msg.textContent = 'Code ' + c + ' already used.'; return; }
-  if (CODES.has(c)) { USED.add(c); spins++; usedCode = c; cin.value = ''; ui(); }
-  else { msg.style.color = '#ef4444'; msg.textContent = 'Invalid code. DM to buy a spin ($7 or 2 for $12).'; }
+  msg.style.color = '#38bdf8'; msg.textContent = 'Verifying code...';
+  try {
+    const r = await fetch(`${DB_URL}?action=redeem&code=${encodeURIComponent(c)}`);
+    const d = await r.json();
+    if (d.ok) { spins++; usedCode = c; cin.value = ''; ui(); }
+    else { msg.style.color = '#ef4444'; msg.textContent = 'Invalid or already redeemed code.'; }
+  } catch (e) { msg.style.color = '#ef4444'; msg.textContent = 'Connection error. Try again.'; }
 };
 
 dbtn.onclick = () => spin(false);
@@ -342,7 +338,6 @@ document.getElementById('mcp').onclick = e => {
   e.target.textContent = 'Copied!'; setTimeout(() => e.target.textContent = 'Copy Order Ticket', 1500);
 };
 
-// STAFF PANEL WITH LIVE DATABASE LOG VIEWER
 document.getElementById('aopen').onclick = () => {
   document.getElementById('amsg').textContent = '';
   document.getElementById('apin').value = '';
@@ -350,22 +345,18 @@ document.getElementById('aopen').onclick = () => {
 };
 document.getElementById('acls').onclick = () => document.getElementById('amod').classList.remove('open');
 document.getElementById('asub').onclick = async () => {
-  if (document.getElementById('apin').value.trim() !== PIN) {
-    document.getElementById('amsg').textContent = 'Wrong PIN.'; return;
-  }
-  spins++; usedCode = 'IRL-CASH'; ui();
+  const pin = document.getElementById('apin').value.trim();
   const box = document.getElementById('amsg');
-  box.style.color = '#38bdf8';
-  box.textContent = 'Unlocked 1 spin! Loading DB logs...';
-  if (DB_URL.startsWith("http")) {
-    try {
-      const r = await fetch(DB_URL);
-      const rows = await r.json();
-      box.innerHTML = '<div style="margin-top:10px;max-height:180px;overflow-y:auto;border:1px solid #232732;padding:8px;color:#f1f5f9;font-size:11px">' +
-        (rows.length ? rows.map(x => `<div><b>${x[1]}</b> | ${x[2]} | <span style="color:#eab308">${x[3]}</span> | ${x[0]}</div>`).join('') : 'No live rolls logged yet.') +
-        '</div>';
-    } catch (e) { box.textContent = 'Unlocked 1 spin (Check Google Sheet for logs).'; }
-  }
+  box.style.color = '#38bdf8'; box.textContent = 'Checking PIN...';
+  try {
+    const r = await fetch(`${DB_URL}?action=admin&pin=${encodeURIComponent(pin)}`);
+    const d = await r.json();
+    if (!d.ok) { box.style.color = '#ef4444'; box.textContent = 'Wrong PIN.'; return; }
+    spins++; usedCode = 'IRL-CASH'; ui();
+    box.innerHTML = '<div style="margin-top:10px;max-height:180px;overflow-y:auto;border:1px solid #232732;padding:8px;color:#f1f5f9;font-size:11px">' +
+      (d.logs.length ? d.logs.map(x => `<div><b>${x[1]}</b> | ${x[2]} | <span style="color:#eab308">${x[3]}</span> | ${x[0]}</div>`).join('') : 'Unlocked 1 spin! No rolls logged yet.') +
+      '</div>';
+  } catch (e) { box.style.color = '#ef4444'; box.textContent = 'Error connecting to DB.'; }
 };
 </script>
 </body>
